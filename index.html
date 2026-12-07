@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0f17">
+    <title>Expense Tracker | Overview</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="topbar">
+            <a class="brand" href="index.html" aria-label="Expense Tracker overview">
+                <span class="brand-mark" aria-hidden="true">₹</span>
+                <span>penny<span class="brand-light">wise</span></span>
+            </a>
+            <div class="header-actions">
+                <div class="topbar-date">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    Your personal finance overview
+                </div>
+                <nav class="page-nav" aria-label="Main navigation">
+                    <a href="index.html" aria-current="page">Overview</a>
+                    <a href="budget.html">Budgets &amp; Goals</a>
+                </nav>
+                <label class="language-control">
+                    <span>Language</span>
+                    <select data-language-select aria-label="Select language">
+                        <option value="en">English</option>
+                        <option value="mr">मराठी</option>
+                        <option value="hi">हिन्दी</option>
+                    </select>
+                </label>
+                <button class="theme-toggle" id="darkModeToggle" type="button" aria-label="Switch to light mode" aria-pressed="true">
+                    <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+                    <span class="theme-toggle-label">Light mode</span>
+                </button>
+            </div>
+        </header>
+
+        <section class="page-heading" aria-labelledby="pageTitle">
+            <div>
+                <p class="eyebrow">OVERVIEW</p>
+                <h1 id="pageTitle">Expense tracker</h1>
+                <p class="page-subtitle">A clearer view of where your money goes.</p>
+            </div>
+            <div class="heading-decoration" aria-hidden="true">✳</div>
+        </section>
+        <div class="storage-notice" id="storageNotice" role="alert" hidden></div>
+
+        <section class="kpi-grid" aria-label="Expense summary">
+            <article class="kpi-card kpi-primary">
+                <div class="kpi-topline">
+                    <span class="kpi-label">Total spent</span>
+                    <span class="kpi-icon" aria-hidden="true">₹</span>
+                </div>
+                <p class="kpi-value" id="totalSpent">₹0.00</p>
+                <p class="kpi-note">Across all recorded expenses</p>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-topline">
+                    <span class="kpi-label">Top category</span>
+                    <span class="kpi-icon kpi-icon-soft" aria-hidden="true">↗</span>
+                </div>
+                <p class="kpi-value" id="topCategory">—</p>
+                <p class="kpi-note">Based on your total spend</p>
+            </article>
+            <article class="kpi-card">
+                <div class="kpi-topline">
+                    <span class="kpi-label">Total entries</span>
+                    <span class="kpi-icon kpi-icon-soft" aria-hidden="true">▤</span>
+                </div>
+                <p class="kpi-value" id="entryCount">0</p>
+                <p class="kpi-note">Expenses in your tracker</p>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <section class="panel expense-panel" aria-labelledby="expensesTitle">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ACTIVITY</p>
+                        <h2 id="expensesTitle">Recent expenses</h2>
+                    </div>
+                    <span class="record-count" id="visibleCount">0 entries</span>
+                </div>
+
+                <div class="filters">
+                    <label class="search-control" for="searchInput">
+                        <span class="search-icon" aria-hidden="true"></span>
+                        <input type="search" id="searchInput" placeholder="Search expenses..." autocomplete="off">
+                    </label>
+                    <label class="filter-control" for="categoryFilter">
+                        <span class="sr-only">Filter by category</span>
+                        <select id="categoryFilter">
+                            <option value="all">All categories</option>
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="travel">Travel</option>
+                            <option value="bills">Bills</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="entertainment">Entertainment</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="table-wrap">
+                    <table id="expenseTable">
+                        <thead>
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Description</th>
+                                <th scope="col" class="amount-heading">Amount</th>
+                                <th scope="col"><span class="sr-only">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState" hidden>
+                        <span class="empty-icon" aria-hidden="true">⌕</span>
+                        <strong>No expenses found</strong>
+                        <span>Try changing your search or category filter.</span>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="side-column">
+                <section class="panel form-panel" aria-labelledby="addExpenseTitle">
+                    <div class="panel-heading compact-heading">
+                        <div>
+                            <p class="eyebrow">KEEP IT UPDATED</p>
+                            <h2 id="addExpenseTitle">Add expense</h2>
+                        </div>
+                        <span class="form-plus" aria-hidden="true">+</span>
+                    </div>
+                    <form id="expenseForm">
+                        <label class="field-label" for="amount">Amount</label>
+                        <div class="amount-input">
+                            <span aria-hidden="true">₹</span>
+                            <input type="number" id="amount" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+
+                        <label class="field-label" for="category">Category</label>
+                        <select id="category">
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="travel">Travel</option>
+                            <option value="bills">Bills</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="entertainment">Entertainment</option>
+                        </select>
+
+                        <label class="field-label" for="date">Date</label>
+                        <input type="date" id="date">
+
+                        <label class="field-label" for="description">Description</label>
+                        <input type="text" id="description" placeholder="What was it for?">
+
+                        <button class="submit-button" type="submit">
+                            <span aria-hidden="true">+</span> Add expense
+                        </button>
+                    </form>
+                </section>
+
+                <section class="panel breakdown-panel" aria-labelledby="summaryTitle">
+                    <div class="panel-heading compact-heading">
+                        <div>
+                            <p class="eyebrow">SPENDING MIX</p>
+                            <h2 id="summaryTitle">By category</h2>
+                        </div>
+                    </div>
+                    <div class="breakdown-bar" id="categoryBreakdownBar" role="img" aria-label="Category spending breakdown"></div>
+                    <div class="summary-list" id="totalSummary"></div>
+                </section>
+            </aside>
+        </section>
+        <footer class="footer-note">Small steps make a big difference. Keep tracking.</footer>
+    </main>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
